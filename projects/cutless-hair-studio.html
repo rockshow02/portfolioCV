@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cutless Hair Studio | Muhamad Adiyansyah</title>
+    <meta name="description" content="Website for a two-branch barbershop: book on WhatsApp in one tap, with a CMS where the admin edits content and every change is validated before it goes live.">
+    <script>
+        document.documentElement.classList.remove('no-js');
+        document.documentElement.classList.add('js');
+    </script>
+    <link rel="stylesheet" href="../css/vendor.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="manifest" href="../site.webmanifest">
+</head>
+<body id="top">
+
+    <div id="preloader">
+        <div id="loader" class="dots-fade"><div></div><div></div><div></div></div>
+    </div>
+
+    <div id="page" class="s-pagewrap">
+
+        <header class="s-header sticky offset scrolling">
+            <div class="row s-header__inner">
+
+                <div class="s-header__block">
+                    <div class="s-header__logo">
+                        <a class="logo" href="../index.html">
+                            <img src="../images/logo.svg" alt="Homepage">
+                        </a>
+                    </div>
+
+                    <a class="s-header__menu-toggle" href="#0"><span>Menu</span></a>
+                </div> <!-- end s-header__block -->
+
+                <nav class="s-header__nav">    
+                    <ul class="s-header__menu-links">
+                        <li><a href="../index.html#intro">Intro</a></li>
+                        <li><a href="../index.html#about">About</a></li>
+                        <li><a href="../index.html#works">Experience</a></li>
+                        <li><a href="../index.html#projects">Projects</a></li>
+                        <li><a href="../index.html#footer">Contact</a></li>
+                    </ul> <!-- s-header__menu-links -->    
+                </nav> <!-- end s-header__nav -->
+
+            </div> <!-- end s-header__inner -->
+        </header> <!-- end s-header -->
+
+        <section class="s-project-detail">
+            <div class="row">
+                <div class="column xl-12">
+                    <a class="project-back" href="../index.html#projects">&larr; All projects</a>
+                    <div class="project__cat">Website and CMS (Static Site + Serverless)</div>
+                    <h1 class="project-detail__title">Cutless Hair Studio</h1>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="column xl-12 project-detail">
+                    <div class="project-detail__main">
+                        <p class="attention-getter">Cutless Hair Studio is the website for a two-branch barbershop in Bogor and Cibubur. Visitors pick a branch, see prices and stylists, and book on WhatsApp in one tap. The shop&rsquo;s admin edits promos, gallery, prices, and barbers from a CMS, and every content change is validated before it can go live.</p>
+                        <h4>What I solved</h4>
+                        <ul class="project__list">
+                            <li>Non-technical admin, safe content: content lives as JSON and Markdown edited through Pages CMS. Zod schemas validate it, and a test keeps the CMS config and the schemas in sync, so bad data fails the build instead of going live.</li>
+                            <li>Shipping without breaking production: every new feature has a CMS toggle that is off by default. A feature, staging, and release branch flow, plus CI that blocks pull requests into <code>main</code> from anywhere but <code>staging</code> or a hotfix branch, keeps the live site stable.</li>
+                            <li>Flaky end-to-end test: a logo-strip test failed on slow CI runners. Reproduction under a throttled CPU showed it timed out waiting for staged page rendering, not a real animation bug. It was fixed by waiting on an explicit condition, then verified with 20 passing runs in a row.</li>
+                            <li>Reviews without breaking a data policy: the Google Business Profile API policy forbids storing and aggregating review data, so the public review page uses a third-party embed, lazy-loaded only on that page. The admin-only reviews page stays behind Cloudflare Access.</li>
+                            <li>Accessibility check on real backgrounds: a button-contrast test first measured against the wrong background. It now computes contrast against the label&rsquo;s own background over both white and black photos.</li>
+                        </ul>
+                    </div>
+                    <aside class="project-detail__side">
+                        <h5>Tech stack</h5>
+                        <ul class="project__tags"><li>Vite</li><li>React 18</li><li>TypeScript</li><li>Zod</li><li>Pages CMS</li><li>Cloudflare Workers</li><li>Cloudflare D1</li><li>Cloudflare Access</li><li>GitHub Actions</li><li>Vitest</li><li>Playwright</li></ul>
+                        <h5>Links</h5>
+                        <a class="btn btn--stroke" href="https://cutlesshairstudio.com" target="_blank" rel="noopener" style="margin:0 .6rem .6rem 0">Visit website</a>
+                        <a class="btn btn--stroke" href="https://github.com/rockshow02/cutlesshairstudio" target="_blank" rel="noopener" style="margin:0 .6rem .6rem 0">View on GitHub</a>
+                    </aside>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="column xl-12">
+                    <div class="project__gallery project__gallery--wide">
+                    <a href="../images/projects/cutless-main.jpg" class="project__shot glightbox" data-gallery="cutless-hair-studio" data-glightbox="title: Booking in one tap; description: Visitors pick a branch and book on WhatsApp, while the shop’s admin updates stylists, prices, and promos from a CMS.">
+                        <img src="../images/projects/cutless-main.jpg" alt="Cutless Hair Studio: Booking in one tap" loading="lazy">
+                        <span>Booking in one tap</span>
+                    </a>
+                    <a href="../images/projects/cutless-gallery.jpg" class="project__shot glightbox" data-gallery="cutless-hair-studio" data-glightbox="title: Work gallery; description: Each result sits in a uniform 4:5 card, so the grid stays tidy at four, three, or two columns.">
+                        <img src="../images/projects/cutless-gallery.jpg" alt="Cutless Hair Studio: Work gallery" loading="lazy">
+                        <span>Work gallery</span>
+                    </a>
+                    <a href="../images/projects/cutless-lightbox.jpg" class="project__shot glightbox" data-gallery="cutless-hair-studio" data-glightbox="title: Gallery lightbox; description: The lightbox opens the full image with the style name and barber, and lets visitors step through the set.">
+                        <img src="../images/projects/cutless-lightbox.jpg" alt="Cutless Hair Studio: Gallery lightbox" loading="lazy">
+                        <span>Gallery lightbox</span>
+                    </a>
+                    <a href="../images/projects/cutless-architecture.jpg" class="project__shot glightbox" data-gallery="cutless-hair-studio" data-glightbox="title: Architecture; description: From the CMS to the edge: content lives in the repository, every change passes the same checks, and Cloudflare serves static pages with a small Worker for the dynamic parts.">
+                        <img src="../images/projects/cutless-architecture.jpg" alt="Cutless Hair Studio: Architecture" loading="lazy">
+                        <span>Architecture</span>
+                    </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="footer" class="s-footer">
+
+            <div class="row">
+                <div class="column lg-12">
+                    <div class="section-header light-on-dark" data-num="">
+                        <h2 class="text-display-title">Get In Touch.</h2>
+                    </div> <!-- end section-header -->
+                </div>
+            </div>
+
+            <div class="row s-footer__content">
+
+                <div class="column xl-6 md-12 s-footer__block s-footer__about">
+                    <p class="attention-getter">
+                    Open to Application Support, Production Support, QA, Technical Support, and Junior DevOps roles, remote or on-site. Feel free to reach out by email.
+                    </p>               
+                </div> <!-- end section-footer__about -->
+
+                <div class="column xl-6 md-12 s-footer__block s-footer__site-links">
+                    <div class="row">
+                        <div class="column xl-6 md-6 tab-12">
+                            <h5>Contact Me</h5>
+                            <ul class="link-list">
+                                <li><a href="mailto:adi.yansyaaah@gmail.com">adi.yansyaaah@gmail.com</a></li>
+                                <li>Indonesia / Remote-ready</li>
+                            </ul> 
+                        </div>
+                    </div>                    
+                </div> <!-- end section-footer__site-links -->
+
+            </div> <!-- end section-footer__content -->
+
+
+            <div class="row s-footer__buttons">
+               
+                <div class="column xl-6 tab-12">
+                    <a href="mailto:adi.yansyaaah@gmail.com" class="btn btn--primary btn--large u-fullwidth">Message Me</a>
+                </div>
+          
+                <div class="column xl-6 tab-12">                    
+                    <a href="../files/Muhamad_Adiyansyah_CV.pdf" download class="btn btn--stroke btn--large u-fullwidth">Get My CV</a>
+                </div>
+            
+            </div> <!-- end section-footer__buttons -->              
+            
+            <div class="row s-footer__bottom">
+                
+                <div class="column xl-6 lg-12">
+                    
+                </div> <!-- end section-footer__social -->
+
+                <div class="column xl-6 lg-12">
+                    <p class="ss-copyright">
+                        <span>© 2026 Muhamad Adiyansyah</span> 
+                        <span>Design by <a href="https://styleshout.com/">StyleShout</a> Distribution by <a href="https://themewagon.com">ThemeWagon</a></span>
+                    </p>
+                </div>
+
+            </div> <!-- end section-footer__bottom -->          
+
+            <div class="ss-go-top">
+                <a class="smoothscroll" title="Back to Top" href="#top">                 
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill: rgba(0, 0, 0, 1);transform: ;msFilter:;"><path d="M5.536 21.886a1.004 1.004 0 0 0 1.033-.064l13-9a1 1 0 0 0 0-1.644l-13-9A1 1 0 0 0 5 3v18a1 1 0 0 0 .536.886z"></path></svg>
+                </a>                                
+                <span>Back To Top</span>   
+            </div> <!-- end ss-go-top -->
+            
+        </footer> <!-- end s-footer -->
+
+    </div>
+
+    <script src="../js/plugins.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>
