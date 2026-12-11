@@ -68,6 +68,7 @@
                         <li class="current"><a class="smoothscroll" href="#intro">Intro</a></li>
                         <li><a class="smoothscroll" href="#about">About</a></li>
                         <li><a class="smoothscroll" href="#works">Experience</a></li>
+                        <li><a class="smoothscroll" href="#projects">Projects</a></li>
                         <li><a class="smoothscroll" href="#footer">Contact</a></li>
                     </ul> <!-- s-header__menu-links -->    
                 </nav> <!-- end s-header__nav -->
@@ -298,6 +299,63 @@
 </section> <!-- end s-works --> 
 
 
+        <!-- # projects
+        ================================================== -->
+        <section id="projects" class="s-projects target-section">
+
+            <div class="row">
+                <div class="column xl-12">
+                    <div class="section-header" data-num="03">
+                        <h2 class="text-display-title">Projects.</h2>
+                    </div> <!-- end section-header -->
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="column xl-12 project">
+
+                    <div class="project__text">
+                        <div class="project__cat">Web App (Full-Stack)</div>
+                        <h3 class="project__title">Baby Daily Tracker</h3>
+                        <p>
+                        A full-stack web app that lets parents and caregivers log feeding, sleep, diapers, growth, immunizations and illness in one place. It supports multiple caregivers per child, offline logging that syncs once the connection returns, a daily Telegram digest, rule-based insights, and a PDF report that compares growth against the WHO median. It runs entirely on free-tier hosting, so it costs nothing to operate.
+                        </p>
+
+                        <h5>What I solved</h5>
+                        <ul class="project__list">
+                            <li>Fixed a timezone bug by computing every date in Asia/Jakarta (WIB) instead of device time, so the daily summary and radial clock match what parents see.</li>
+                            <li>Added new database columns to a live production database without losing data, using an idempotent migration script.</li>
+                            <li>Replaced cookie sessions with Bearer tokens to fix cross-domain login between Vercel and PythonAnywhere.</li>
+                            <li>Moved the daily reminder from a paid scheduler to a GitHub Actions cron job, so the project stays free.</li>
+                            <li>Found a mismatch between two endpoints (<code>/stats</code> and <code>/daily-summary</code>) through end-to-end testing and fixed it.</li>
+                        </ul>
+
+                        <ul class="project__tags"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Recharts</li><li>Flask</li><li>SQLAlchemy</li><li>SQLite</li><li>ReportLab</li><li>IndexedDB</li><li>Workbox (PWA)</li><li>Telegram Bot API</li><li>GitHub Actions</li><li>Vercel</li><li>PythonAnywhere</li></ul>
+
+                        <a class="btn btn--stroke" href="https://github.com/rockshow02/baby-daily-tracker" target="_blank" rel="noopener">View on GitHub</a>
+                    </div>
+
+                    <div class="project__gallery">
+                        <a href="images/projects/baby-dashboard.jpg" class="project__shot glightbox" data-gallery="baby-tracker" data-glightbox="title: Daily dashboard; description: A baby's whole day on one screen: 24-hour radial clock, next-feed and wake-window predictions, and a grouped history.">
+                            <img src="images/projects/baby-dashboard.jpg" alt="Baby Daily Tracker: Daily dashboard" loading="lazy">
+                        </a>
+                        <a href="images/projects/baby-pdf-report.jpg" class="project__shot glightbox" data-gallery="baby-tracker" data-glightbox="title: PDF report; description: Summary, growth charts vs the WHO median, immunizations, and measurement history. Dummy data.">
+                            <img src="images/projects/baby-pdf-report.jpg" alt="Baby Daily Tracker: PDF report" loading="lazy">
+                        </a>
+                        <a href="images/projects/baby-architecture.jpg" class="project__shot glightbox" data-gallery="baby-tracker" data-glightbox="title: Architecture; description: Full-stack on free hosting, zero monthly cost.">
+                            <img src="images/projects/baby-architecture.jpg" alt="Baby Daily Tracker: Architecture" loading="lazy">
+                        </a>
+                        <a href="images/projects/baby-insights.jpg" class="project__shot glightbox" data-gallery="baby-tracker" data-glightbox="title: Automatic insights; description: Sleep, feeding and diaper patterns read automatically against age guidelines and the 7-day average.">
+                            <img src="images/projects/baby-insights.jpg" alt="Baby Daily Tracker: Automatic insights" loading="lazy">
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </section> <!-- end s-projects -->
+
+
         <!-- # numbers
         ================================================== -->
         <section id="numbers" class="s-numbers">
@@ -358,7 +416,7 @@
 
             <div class="row">
                 <div class="column lg-12">
-                    <div class="section-header light-on-dark" data-num="03">
+                    <div class="section-header light-on-dark" data-num="04">
                         <h2 class="text-display-title">Get In Touch.</h2>
                     </div> <!-- end section-header -->
                 </div>

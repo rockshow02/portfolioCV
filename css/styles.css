@@ -4462,3 +4462,24 @@ td:last-child {
 @media screen and (max-width: 800px) {
     .jobs .job { grid-template-columns: 1fr; }
 }
+
+
+/* ===================================================================
+ * # PROJECTS (custom)
+ * ------------------------------------------------------------------- */
+.s-projects { padding-top: var(--vspace-6); padding-bottom: var(--vspace-4); }
+.project { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--vspace-2); align-items: start; }
+.project__cat { font-size: var(--text-sm); text-transform: uppercase; letter-spacing: .2em; color: var(--color-1, #c63d1d); margin-bottom: .6rem; }
+.project__title { margin-top: 0; }
+.project__list { padding-left: 1.8rem; margin-bottom: var(--vspace-1); }
+.project__list li { margin-bottom: .8rem; padding-left: 0; }
+.project__list code { font-size: .9em; }
+.project__tags { list-style: none; margin: 0 0 var(--vspace-1); display: flex; flex-wrap: wrap; gap: .6rem; }
+.project__tags li { padding: .3rem 1rem; margin: 0; border: 1px solid rgba(0,0,0,.18); border-radius: 100px; font-size: var(--text-sm); }
+.project__gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.project__shot { display: block; overflow: hidden; border-radius: 4px; background: #eee; }
+.project__shot img { display: block; width: 100%; height: auto; margin: 0; transition: transform .4s ease; }
+.project__shot:hover img { transform: scale(1.04); }
+@media screen and (max-width: 900px) {
+    .project { grid-template-columns: 1fr; }
+}
