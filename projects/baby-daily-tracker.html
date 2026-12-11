@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Baby Daily Tracker | Muhamad Adiyansyah</title>
+    <meta name="description" content="Offline-capable tracker for feeding, sleep, diapers, growth and immunizations, with a Telegram digest and WHO growth PDF report. Runs on free-tier hosting.">
+    <script>
+        document.documentElement.classList.remove('no-js');
+        document.documentElement.classList.add('js');
+    </script>
+    <link rel="stylesheet" href="../css/vendor.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="manifest" href="../site.webmanifest">
+</head>
+<body id="top">
+
+    <div id="preloader">
+        <div id="loader" class="dots-fade"><div></div><div></div><div></div></div>
+    </div>
+
+    <div id="page" class="s-pagewrap">
+
+        <header class="s-header sticky offset scrolling">
+            <div class="row s-header__inner">
+
+                <div class="s-header__block">
+                    <div class="s-header__logo">
+                        <a class="logo" href="../index.html">
+                            <img src="../images/logo.svg" alt="Homepage">
+                        </a>
+                    </div>
+
+                    <a class="s-header__menu-toggle" href="#0"><span>Menu</span></a>
+                </div> <!-- end s-header__block -->
+
+                <nav class="s-header__nav">    
+                    <ul class="s-header__menu-links">
+                        <li><a href="../index.html#intro">Intro</a></li>
+                        <li><a href="../index.html#about">About</a></li>
+                        <li><a href="../index.html#works">Experience</a></li>
+                        <li><a href="../index.html#projects">Projects</a></li>
+                        <li><a href="../index.html#footer">Contact</a></li>
+                    </ul> <!-- s-header__menu-links -->    
+                </nav> <!-- end s-header__nav -->
+
+            </div> <!-- end s-header__inner -->
+        </header> <!-- end s-header -->
+
+        <section class="s-project-detail">
+            <div class="row">
+                <div class="column xl-12">
+                    <a class="project-back" href="../index.html#projects">&larr; All projects</a>
+                    <div class="project__cat">Web App (Full-Stack)</div>
+                    <h1 class="project-detail__title">Baby Daily Tracker</h1>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="column xl-12 project-detail">
+                    <div class="project-detail__main">
+                        <p class="attention-getter">Baby Daily Tracker is a full-stack web app that lets parents and caregivers log feeding, sleep, diapers, growth, immunizations and illness in one place. It supports multiple caregivers per child, offline logging that syncs once the connection returns, a daily Telegram digest, rule-based insights, and a PDF report that compares growth against the WHO median. It runs entirely on free-tier hosting, so it costs nothing to operate.</p>
+                        <h4>What I solved</h4>
+                        <ul class="project__list">
+                            <li>Fixed a timezone bug by computing every date in Asia/Jakarta (WIB) instead of device time, so the daily summary and radial clock match what parents see.</li>
+                            <li>Added new database columns to a live production database without losing data, using an idempotent migration script.</li>
+                            <li>Replaced cookie sessions with Bearer tokens to fix cross-domain login between Vercel and PythonAnywhere.</li>
+                            <li>Moved the daily reminder from a paid scheduler to a GitHub Actions cron job, so the project stays free.</li>
+                            <li>Found a mismatch between two endpoints (<code>/stats</code> and <code>/daily-summary</code>) through end-to-end testing and fixed it.</li>
+                        </ul>
+                    </div>
+                    <aside class="project-detail__side">
+                        <h5>Tech stack</h5>
+                        <ul class="project__tags"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Recharts</li><li>Flask</li><li>SQLAlchemy</li><li>SQLite</li><li>ReportLab</li><li>IndexedDB</li><li>Workbox (PWA)</li><li>Telegram Bot API</li><li>GitHub Actions</li><li>Vercel</li><li>PythonAnywhere</li></ul>
+                        <h5>Links</h5>
+                        <a class="btn btn--stroke" href="https://github.com/rockshow02/baby-daily-tracker" target="_blank" rel="noopener">View on GitHub</a>
+                    </aside>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="column xl-12">
+                    <div class="project__gallery project__gallery--wide">
+                    <a href="../images/projects/baby-dashboard.jpg" class="project__shot glightbox" data-gallery="baby-daily-tracker" data-glightbox="title: Daily dashboard; description: A baby's whole day on one screen: 24-hour radial clock, next-feed and wake-window predictions, and a grouped history.">
+                        <img src="../images/projects/baby-dashboard.jpg" alt="Baby Daily Tracker: Daily dashboard" loading="lazy">
+                        <span>Daily dashboard</span>
+                    </a>
+                    <a href="../images/projects/baby-pdf-report.jpg" class="project__shot glightbox" data-gallery="baby-daily-tracker" data-glightbox="title: PDF report; description: Summary, growth charts vs the WHO median, immunizations, and measurement history. Dummy data.">
+                        <img src="../images/projects/baby-pdf-report.jpg" alt="Baby Daily Tracker: PDF report" loading="lazy">
+                        <span>PDF report</span>
+                    </a>
+                    <a href="../images/projects/baby-architecture.jpg" class="project__shot glightbox" data-gallery="baby-daily-tracker" data-glightbox="title: Architecture; description: Full-stack on free hosting, zero monthly cost.">
+                        <img src="../images/projects/baby-architecture.jpg" alt="Baby Daily Tracker: Architecture" loading="lazy">
+                        <span>Architecture</span>
+                    </a>
+                    <a href="../images/projects/baby-insights.jpg" class="project__shot glightbox" data-gallery="baby-daily-tracker" data-glightbox="title: Automatic insights; description: Sleep, feeding and diaper patterns read automatically against age guidelines and the 7-day average.">
+                        <img src="../images/projects/baby-insights.jpg" alt="Baby Daily Tracker: Automatic insights" loading="lazy">
+                        <span>Automatic insights</span>
+                    </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="footer" class="s-footer">
+
+            <div class="row">
+                <div class="column lg-12">
+                    <div class="section-header light-on-dark" data-num="">
+                        <h2 class="text-display-title">Get In Touch.</h2>
+                    </div> <!-- end section-header -->
+                </div>
+            </div>
+
+            <div class="row s-footer__content">
+
+                <div class="column xl-6 md-12 s-footer__block s-footer__about">
+                    <p class="attention-getter">
+                    Open to Application Support, Production Support, QA, Technical Support, and Junior DevOps roles, remote or on-site. Feel free to reach out by email.
+                    </p>               
+                </div> <!-- end section-footer__about -->
+
+                <div class="column xl-6 md-12 s-footer__block s-footer__site-links">
+                    <div class="row">
+                        <div class="column xl-6 md-6 tab-12">
+                            <h5>Contact Me</h5>
+                            <ul class="link-list">
+                                <li><a href="mailto:adi.yansyaaah@gmail.com">adi.yansyaaah@gmail.com</a></li>
+                                <li>Indonesia / Remote-ready</li>
+                            </ul> 
+                        </div>
+                    </div>                    
+                </div> <!-- end section-footer__site-links -->
+
+            </div> <!-- end section-footer__content -->
+
+
+            <div class="row s-footer__buttons">
+               
+                <div class="column xl-6 tab-12">
+                    <a href="mailto:adi.yansyaaah@gmail.com" class="btn btn--primary btn--large u-fullwidth">Message Me</a>
+                </div>
+          
+                <div class="column xl-6 tab-12">                    
+                    <a href="../files/Muhamad_Adiyansyah_CV.pdf" download class="btn btn--stroke btn--large u-fullwidth">Get My CV</a>
+                </div>
+            
+            </div> <!-- end section-footer__buttons -->              
+            
+            <div class="row s-footer__bottom">
+                
+                <div class="column xl-6 lg-12">
+                    
+                </div> <!-- end section-footer__social -->
+
+                <div class="column xl-6 lg-12">
+                    <p class="ss-copyright">
+                        <span>© 2026 Muhamad Adiyansyah</span> 
+                        <span>Design by <a href="https://styleshout.com/">StyleShout</a> Distribution by <a href="https://themewagon.com">ThemeWagon</a></span>
+                    </p>
+                </div>
+
+            </div> <!-- end section-footer__bottom -->          
+
+            <div class="ss-go-top">
+                <a class="smoothscroll" title="Back to Top" href="#top">                 
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill: rgba(0, 0, 0, 1);transform: ;msFilter:;"><path d="M5.536 21.886a1.004 1.004 0 0 0 1.033-.064l13-9a1 1 0 0 0 0-1.644l-13-9A1 1 0 0 0 5 3v18a1 1 0 0 0 .536.886z"></path></svg>
+                </a>                                
+                <span>Back To Top</span>   
+            </div> <!-- end ss-go-top -->
+            
+        </footer> <!-- end s-footer -->
+
+    </div>
+
+    <script src="../js/plugins.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>
