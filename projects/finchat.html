@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FinChat | Muhamad Adiyansyah</title>
+    <meta name="description" content="Chat-based personal finance assistant: a local parser handles most entries at zero AI cost, and Claude Haiku is called only for ambiguous requests.">
+    <script>
+        document.documentElement.classList.remove('no-js');
+        document.documentElement.classList.add('js');
+    </script>
+    <link rel="stylesheet" href="../css/vendor.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="manifest" href="../site.webmanifest">
+</head>
+<body id="top">
+
+    <div id="preloader">
+        <div id="loader" class="dots-fade"><div></div><div></div><div></div></div>
+    </div>
+
+    <div id="page" class="s-pagewrap">
+
+        <header class="s-header sticky offset scrolling">
+            <div class="row s-header__inner">
+
+                <div class="s-header__block">
+                    <div class="s-header__logo">
+                        <a class="logo" href="../index.html">
+                            <img src="../images/logo.svg" alt="Homepage">
+                        </a>
+                    </div>
+
+                    <a class="s-header__menu-toggle" href="#0"><span>Menu</span></a>
+                </div> <!-- end s-header__block -->
+
+                <nav class="s-header__nav">    
+                    <ul class="s-header__menu-links">
+                        <li><a href="../index.html#intro">Intro</a></li>
+                        <li><a href="../index.html#about">About</a></li>
+                        <li><a href="../index.html#works">Experience</a></li>
+                        <li><a href="../index.html#projects">Projects</a></li>
+                        <li><a href="../index.html#footer">Contact</a></li>
+                    </ul> <!-- s-header__menu-links -->    
+                </nav> <!-- end s-header__nav -->
+
+            </div> <!-- end s-header__inner -->
+        </header> <!-- end s-header -->
+
+        <section class="s-project-detail">
+            <div class="row">
+                <div class="column xl-12">
+                    <a class="project-back" href="../index.html#projects">&larr; All projects</a>
+                    <div class="project__cat">Web App (Full-Stack, PWA)</div>
+                    <h1 class="project-detail__title">FinChat</h1>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="column xl-12 project-detail">
+                    <div class="project-detail__main">
+                        <p class="attention-getter">FinChat is a chat-based personal finance assistant for Indonesian users. You type &ldquo;makan siang 45rb&rdquo; or &ldquo;transfer 1 juta dari bank ke tunai&rdquo; and it records the entry, updates your wallets and builds reports. A local parser handles common messages with zero AI cost. Claude (Haiku) is called only for ambiguous or complex requests, and only with a small summary of your data.</p>
+                        <h4>What I solved</h4>
+                        <ul class="project__list">
+                            <li>Cut token cost: calling an LLM for every message is expensive, so common entries go through a local parser and the AI handles only the unclear cases, using short summaries and a daily cache.</li>
+                            <li>Kept the API key safe: a browser app can't hold the key, so a small Node proxy keeps it in an environment variable.</li>
+                            <li>Fixed history lost after refresh: locally handled replies weren't saved, and bot messages used two different role names. Every handler now writes to history, and roles are normalized.</li>
+                            <li>Fixed stale code while debugging: old scripts kept being served from the service worker cache. The fix was to precache only local files and bump the cache version.</li>
+                            <li>Fixed transfers not being recognized: &ldquo;transfer 1 juta&hellip;&rdquo; failed because the amount parser returned null when a verb came first. A dedicated amount extractor fixed it.</li>
+                        </ul>
+                    </div>
+                    <aside class="project-detail__side">
+                        <h5>Tech stack</h5>
+                        <ul class="project__tags"><li>Vanilla JavaScript</li><li>Chart.js</li><li>Node.js</li><li>Claude API (Haiku)</li><li>localStorage</li><li>Service Worker (PWA)</li><li>Google Identity Services</li><li>Google Drive API</li></ul>
+                        <h5>Links</h5>
+                        <a class="btn btn--stroke" href="https://github.com/rockshow02/finchat" target="_blank" rel="noopener">View on GitHub</a>
+                    </aside>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="column xl-12">
+                    <div class="project__gallery project__gallery--wide">
+                    <a href="../images/projects/finchat-chat.jpg" class="project__shot glightbox" data-gallery="finchat" data-glightbox="title: Chat-first money tracking; description: Type “makan siang 45rb” or “gaji masuk 8 juta” and FinChat records it, then scores your financial health.">
+                        <img src="../images/projects/finchat-chat.jpg" alt="FinChat: Chat-first money tracking" loading="lazy">
+                        <span>Chat-first money tracking</span>
+                    </a>
+                    <a href="../images/projects/finchat-analytics.jpg" class="project__shot glightbox" data-gallery="finchat" data-glightbox="title: Monthly and weekly insights; description: Monthly trends and a weekly breakdown by category, built from the entries you already chatted in.">
+                        <img src="../images/projects/finchat-analytics.jpg" alt="FinChat: Monthly and weekly insights" loading="lazy">
+                        <span>Monthly and weekly insights</span>
+                    </a>
+                    <a href="../images/projects/finchat-wallets.jpg" class="project__shot glightbox" data-gallery="finchat" data-glightbox="title: Multi-wallet transfers; description: “transfer 1 juta dari bank ke tunai” is parsed locally on the device. Balances update and your total stays the same.">
+                        <img src="../images/projects/finchat-wallets.jpg" alt="FinChat: Multi-wallet transfers" loading="lazy">
+                        <span>Multi-wallet transfers</span>
+                    </a>
+                    <a href="../images/projects/finchat-architecture.jpg" class="project__shot glightbox" data-gallery="finchat" data-glightbox="title: Architecture; description: Local first, AI only when needed: browser PWA, Node.js proxy that holds the API key, Claude Haiku, and optional Google Drive backup.">
+                        <img src="../images/projects/finchat-architecture.jpg" alt="FinChat: Architecture" loading="lazy">
+                        <span>Architecture</span>
+                    </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="footer" class="s-footer">
+
+            <div class="row">
+                <div class="column lg-12">
+                    <div class="section-header light-on-dark" data-num="">
+                        <h2 class="text-display-title">Get In Touch.</h2>
+                    </div> <!-- end section-header -->
+                </div>
+            </div>
+
+            <div class="row s-footer__content">
+
+                <div class="column xl-6 md-12 s-footer__block s-footer__about">
+                    <p class="attention-getter">
+                    Open to Application Support, Production Support, QA, Technical Support, and Junior DevOps roles, remote or on-site. Feel free to reach out by email.
+                    </p>               
+                </div> <!-- end section-footer__about -->
+
+                <div class="column xl-6 md-12 s-footer__block s-footer__site-links">
+                    <div class="row">
+                        <div class="column xl-6 md-6 tab-12">
+                            <h5>Contact Me</h5>
+                            <ul class="link-list">
+                                <li><a href="mailto:adi.yansyaaah@gmail.com">adi.yansyaaah@gmail.com</a></li>
+                                <li>Indonesia / Remote-ready</li>
+                            </ul> 
+                        </div>
+                    </div>                    
+                </div> <!-- end section-footer__site-links -->
+
+            </div> <!-- end section-footer__content -->
+
+
+            <div class="row s-footer__buttons">
+               
+                <div class="column xl-6 tab-12">
+                    <a href="mailto:adi.yansyaaah@gmail.com" class="btn btn--primary btn--large u-fullwidth">Message Me</a>
+                </div>
+          
+                <div class="column xl-6 tab-12">                    
+                    <a href="../files/Muhamad_Adiyansyah_CV.pdf" download class="btn btn--stroke btn--large u-fullwidth">Get My CV</a>
+                </div>
+            
+            </div> <!-- end section-footer__buttons -->              
+            
+            <div class="row s-footer__bottom">
+                
+                <div class="column xl-6 lg-12">
+                    
+                </div> <!-- end section-footer__social -->
+
+                <div class="column xl-6 lg-12">
+                    <p class="ss-copyright">
+                        <span>© 2026 Muhamad Adiyansyah</span> 
+                        <span>Design by <a href="https://styleshout.com/">StyleShout</a> Distribution by <a href="https://themewagon.com">ThemeWagon</a></span>
+                    </p>
+                </div>
+
+            </div> <!-- end section-footer__bottom -->          
+
+            <div class="ss-go-top">
+                <a class="smoothscroll" title="Back to Top" href="#top">                 
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill: rgba(0, 0, 0, 1);transform: ;msFilter:;"><path d="M5.536 21.886a1.004 1.004 0 0 0 1.033-.064l13-9a1 1 0 0 0 0-1.644l-13-9A1 1 0 0 0 5 3v18a1 1 0 0 0 .536.886z"></path></svg>
+                </a>                                
+                <span>Back To Top</span>   
+            </div> <!-- end ss-go-top -->
+            
+        </footer> <!-- end s-footer -->
+
+    </div>
+
+    <script src="../js/plugins.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>
